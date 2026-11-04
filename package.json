@@ -1,0 +1,21 @@
+{
+  "name": "flight-plan",
+  "private": true,
+  "description": "AI 硕士备战 40 周：从南京飞往新加坡的学习计划追踪器",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "setup": "npm install && npm run db:push -w @fp/server",
+    "dev": "concurrently -k -n server,web -c magenta,cyan \"npm run dev -w @fp/server\" \"npm run dev -w @fp/web\"",
+    "build": "npm run build -w @fp/web",
+    "start": "npm run start -w @fp/server",
+    "prod": "npm run build && npm start",
+    "test": "npm test -w @fp/server",
+    "typecheck": "npm run typecheck -w @fp/server && npm run typecheck -w @fp/web"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}

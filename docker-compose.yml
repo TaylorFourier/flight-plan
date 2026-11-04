@@ -1,0 +1,11 @@
+services:
+  flight-plan:
+    build: .
+    ports:
+      - "3001:3001"
+    volumes:
+      - flight-data:/data
+    restart: unless-stopped
+
+volumes:
+  flight-data:

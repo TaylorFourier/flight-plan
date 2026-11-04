@@ -1,0 +1,46 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+/// One row per ticked task; unticking deletes the row.
+model TaskCompletion {
+  taskId String   @id
+  doneAt DateTime @default(now())
+}
+
+/// Minutes of hand-written code (no AI) per day.
+model FlightLog {
+  date      String   @id // YYYY-MM-DD
+  minutes   Int
+  updatedAt DateTime @updatedAt
+}
+
+/// Every pomodoro that ended, finished or not.
+model Pomodoro {
+  id        Int      @id @default(autoincrement())
+  date      String // YYYY-MM-DD the session ended
+  mode      String // focus | short | long
+  minutes   Int
+  completed Boolean
+  startedAt DateTime
+  endedAt   DateTime @default(now())
+
+  @@index([date])
+}
+
+/// The day each passport stamp was first earned.
+model Stamp {
+  id       String @id
+  earnedAt String // YYYY-MM-DD
+}
+
+/// Daily pre-flight checklist; items is a JSON array of three booleans.
+model Preflight {
+  date  String @id
+  items String
+}
