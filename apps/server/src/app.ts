@@ -1,6 +1,4 @@
 import { existsSync } from "node:fs";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
 import Fastify, { type FastifyInstance } from "fastify";
 import cors from "@fastify/cors";
 import fastifyStatic from "@fastify/static";
@@ -26,7 +24,12 @@ const schemas = {
   stampParams: z.object({ id: z.string().refine((id) => CLAIMABLE_STAMPS.has(id), "这枚印章不能直接领取") }),
 };
 
-export type AppOptions = { logger?: boolean | { level: string }; today?: () => string };
+export type AppOptions = {
+  logger?: boolean | { level: string };
+  today?: () => string;
+  /** Folder with the built web app; when set and present, the server also serves the pages. */
+  webDist?: string;
+};
 
 export function buildApp(opts: AppOptions = {}): FastifyInstance {
   const app = Fastify({ logger: opts.logger ?? false });
@@ -110,9 +113,9 @@ export function buildApp(opts: AppOptions = {}): FastifyInstance {
     return repo.setPreflight(today(), items);
   });
 
-  // In production the server also serves the built web app.
-  const webDist = resolve(dirname(fileURLToPath(import.meta.url)), "../../web/dist");
-  if (process.env.NODE_ENV === "production" && existsSync(webDist)) {
+  // Production and the desktop app also serve the built web app.
+  const webDist = opts.webDist;
+  if (webDist && existsSync(webDist)) {
     app.register(fastifyStatic, { root: webDist });
     app.setNotFoundHandler((req, reply) => {
       if (req.url.startsWith("/api/")) return reply.status(404).send({ error: "没有这个接口" });

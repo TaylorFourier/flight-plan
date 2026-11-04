@@ -22,8 +22,8 @@ export function Nav() {
   const frac = stats ? stats.done / stats.total : 0;
 
   return (
-    <header className="sticky top-0 z-30 border-b border-rule bg-paper/80 backdrop-blur-md" style={{ paddingTop: "env(safe-area-inset-top)" }}>
-      <div className="wrap flex h-16 items-center justify-between gap-4 max-[460px]:justify-center">
+    <header className="app-drag sticky top-0 z-30 border-b border-rule bg-paper/80 backdrop-blur-md" style={{ paddingTop: "env(safe-area-inset-top)" }}>
+      <div className="wrap nav-wrap flex h-16 items-center justify-between gap-4 max-[460px]:justify-center">
         <Link to="/" className="flex items-baseline gap-3 max-[460px]:hidden">
           <span className="font-art text-[22px] leading-none">AI 硕士备战</span>
           <span className="hidden font-code text-sm font-semibold tracking-wider text-muted sm:inline">NKG – SIN</span>

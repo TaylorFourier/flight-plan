@@ -5,6 +5,7 @@ import { usePlanQuery } from "./api/hooks";
 import { Footer } from "./components/Footer";
 import { Nav } from "./components/Nav";
 import { Toaster } from "./components/Toaster";
+import { useDesktopTray } from "./hooks/useDesktopTray";
 import { PomodoroFinish, usePomodoroEngine } from "./hooks/usePomodoroEngine";
 import { PlanProvider } from "./lib/plan";
 import { HomePage } from "./pages/HomePage";
@@ -16,6 +17,7 @@ export function App() {
   const plan = usePlanQuery();
   const location = useLocation();
   const finish = usePomodoroEngine();
+  useDesktopTray();
 
   useEffect(() => {
     window.scrollTo(0, 0);

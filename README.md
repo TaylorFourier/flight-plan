@@ -24,6 +24,24 @@ npm run dev     # 同时启动后端（3001）和前端（5173）
 | `npm run db:studio -w @fp/server` | 用 Prisma Studio 直接查看和修改数据库 |
 | `docker compose up --build` | 用 Docker 运行，数据保存在名为 `flight-data` 的卷里 |
 
+## Mac 桌面版
+
+`apps/desktop` 用 Electron 把整个网站封装成一个 Mac 软件：后端跑在软件内部，不需要开终端。
+
+```bash
+npm run desktop:build   # 打包成 apps/desktop/release/mac-arm64/飞往新加坡.app
+npm run desktop         # 不打包，直接以桌面模式运行（调试用）
+```
+
+打包好后，把 `飞往新加坡.app` 拖进“应用程序”文件夹就能用。
+
+- 数据库在 `~/Library/Application Support/飞往新加坡/flight-plan.db`，备份就复制这个文件。
+- 菜单栏显示完成度；番茄钟计时时显示倒计时，结束时发系统通知。
+- 关掉窗口不会退出，番茄钟在后台继续走；⌘Q 才是退出。菜单栏菜单里可以设置“登录时自动打开”。
+- 没有 Apple 开发者证书，`scripts/sign.mjs` 做的是本机临时签名，只适合自己用。
+- 改了 `prisma/schema.prisma` 的现有字段时，桌面版只会补建缺少的表，不会改已有的表，需要另写迁移。
+- 改图标：编辑 `apps/desktop/scripts/make-icon.cjs`，再运行 `npm run icon -w @fp/desktop`。
+
 ## 技术栈
 
 | 部分 | 用到的东西 |
@@ -31,6 +49,7 @@ npm run dev     # 同时启动后端（3001）和前端（5173）
 | 前端 `apps/web` | React 18、TypeScript、Vite、Tailwind CSS、React Router、TanStack Query、Framer Motion、Zustand、canvas-confetti |
 | 后端 `apps/server` | Fastify 5、Prisma、SQLite、Zod、Vitest |
 | 共享 `packages/shared` | 40 周计划数据、类型定义、日期工具、印章定义，前后端共用 |
+| 桌面 `apps/desktop` | Electron、esbuild、electron-builder |
 | 工程 | npm workspaces、Docker |
 
 ## 目录结构

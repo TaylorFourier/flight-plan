@@ -58,12 +58,14 @@ export function usePomodoroEngine() {
           } else {
             chime();
             toast(`专注完成，已记录 ${minutes} 分钟手飞时间。休息一下`);
+            window.desktop?.notify("专注完成", `已记录 ${minutes} 分钟手飞时间，休息一下。`);
             s.setMode(res.pomodorosToday % 4 === 0 ? "long" : "short");
           }
         } else {
           if (!early) {
             chime();
             toast("休息结束，准备下一次起飞");
+            window.desktop?.notify("休息结束", "准备下一次起飞。");
           }
           s.setMode("focus");
         }

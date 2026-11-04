@@ -12,6 +12,8 @@
     "build": "npm run build -w @fp/web",
     "start": "npm run start -w @fp/server",
     "prod": "npm run build && npm start",
+    "desktop": "npm run build -w @fp/web && npm run start -w @fp/desktop",
+    "desktop:build": "npm run build -w @fp/web && npm run dist -w @fp/desktop",
     "test": "npm test -w @fp/server",
     "typecheck": "npm run typecheck -w @fp/server && npm run typecheck -w @fp/web"
   },

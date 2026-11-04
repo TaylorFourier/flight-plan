@@ -5,6 +5,9 @@ import { MotionConfig } from "framer-motion";
 import { App } from "./App";
 import "./index.css";
 
+// Inside the Mac app: room for the traffic lights and a draggable title bar.
+if (window.desktop) document.documentElement.classList.add("desktop");
+
 const queryClient = new QueryClient({
   defaultOptions: { queries: { staleTime: 20_000, retry: 1 } },
 });
